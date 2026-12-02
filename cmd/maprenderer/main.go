@@ -34,6 +34,9 @@ var from_pos = flag.String("from", "0,0,0", "from-position to use, in 'x,y,z' fo
 var to_pos = flag.String("to", "100,100,100", "to-position to use, in 'x,y,z' format")
 var world_dir = flag.String("world", "./", "world directory")
 var rotation = flag.Int("rotation", 0, "view rotation in degrees for the 'isometric' type: 0 (from south-west), 90 (south-east), 180 (north-east) or 270 (north-west)")
+var height_shading = flag.Bool("heightshading", false, "shade the terrain by height differences (lit from the north-west), only for the 'map' type")
+var contours = flag.Int("contours", 0, "draw contour lines every n nodes of height, 0 disables, only for the 'map' type")
+var elevation_tint = flag.Int("elevationtint", 0, "brighten high and darken low terrain by up to this amount (0-255), 0 disables, only for the 'map' type")
 var transparency = flag.Bool("transparency", false, "render translucent nodes (water, glass) see-through, only for the 'isometric' type")
 
 func parsePos(str string) (*types.Pos, error) {
@@ -178,6 +181,9 @@ func main() {
 		img, err = maprenderer.RenderIsometric(na, cm.GetColor, from, to, opts)
 	} else {
 		opts := maprenderer.NewDefaultMapRenderOpts()
+		opts.HeightShading = *height_shading
+		opts.ContourInterval = *contours
+		opts.ElevationTint = *elevation_tint
 		img, err = maprenderer.RenderMap(na, cm.GetColor, from, to, opts)
 	}
 

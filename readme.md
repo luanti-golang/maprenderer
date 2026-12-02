@@ -32,6 +32,11 @@ Example output:
 
 ![](./map_example.png)
 
+Options for the flat map:
+* `-heightshading` shades the terrain by height differences, lit from the north-west
+* `-contours 5` draws a contour line every 5 nodes of height
+* `-elevationtint 30` brightens high and darkens low terrain by up to 30, relative to the y-range of `-from`/`-to`
+
 # Custom `colors.txt`
 
 If a custom color-mapping is needed a `colors.txt` can be placed in the world-directory in the following format:
