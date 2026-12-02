@@ -18,6 +18,8 @@ Luanti map renderer go-library and cli
 
 Add `-transparency` to render translucent nodes (water, glass, ...) see-through.
 
+Use `-rotation` to look at the area from another side: `0` (from south-west, default), `90` (south-east), `180` (north-east) or `270` (north-west).
+
 Example output:
 
 ![](./iso_example.png)

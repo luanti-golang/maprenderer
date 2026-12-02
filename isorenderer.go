@@ -10,6 +10,8 @@ import (
 type IsoRenderOpts struct {
 	CubeLen            int
 	EnableTransparency bool
+	// Rotation of the view around the y-axis in degrees: 0, 90, 180 or 270 (see rotateView for the camera positions)
+	Rotation int
 }
 
 func NewDefaultIsoRenderOpts() *IsoRenderOpts {
@@ -28,9 +30,14 @@ func RenderIsometric(na types.NodeAccessor, cr types.ColorResolver, from, to *ty
 	if err != nil {
 		return nil, err
 	}
+	err = validateRotation(opts.Rotation)
+	if err != nil {
+		return nil, err
+	}
 	cr = cachedColorResolver(cr)
 
 	min, max := types.SortPos(from, to)
+	na, min, max = rotateView(na, min, max, opts.Rotation)
 	size := max.Subtract(min).Add(types.NewPos(1, 1, 1))
 
 	width, height := GetIsometricImageSize(size, opts.CubeLen)
